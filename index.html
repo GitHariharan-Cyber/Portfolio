@@ -3,20 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hariharan Chittibabu Amudha — AI Portfolio</title>
+    <title>Hariharan Chittibabu Amudha — Portfolio</title>
     <style>
         :root {
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --primary: #0f3b5e;
-            --primary-light: #1e5a7a;
-            --accent: #f59e0b;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
-            --radius: 1.5rem;
-            --transition: 0.3s ease;
+            --bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #2d2d2d;
+            --shadow: 0 20px 40px rgba(0,0,0,0.6);
+            --radius: 1.2rem;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -31,19 +29,18 @@
             margin: 0 auto;
             padding: 2rem 1.5rem;
         }
-        /* Header */
         .hero {
-            background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+            background: linear-gradient(145deg, #111 0%, #1a1a1a 100%);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 3rem 2rem;
             text-align: center;
-            box-shadow: var(--shadow);
             margin-bottom: 2rem;
         }
         .hero h1 {
             font-size: 2.8rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), #1e6b99);
+            background: linear-gradient(135deg, var(--primary), #fbbf24);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -53,62 +50,42 @@
             color: var(--muted);
             margin: 0.5rem 0 1.2rem;
         }
-        .badge-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.5rem;
-        }
+        .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
         .badge {
-            background: #e0e7ff;
-            color: #1e3a8a;
+            background: #2d2d2d;
+            color: var(--primary);
             padding: 0.4rem 1rem;
             border-radius: 2rem;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 500;
-            transition: transform 0.2s;
+            border: 1px solid #3d3d3d;
         }
-        .badge:hover { transform: scale(1.05); }
-        /* Section cards */
         section {
             background: var(--card-bg);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 2.2rem;
+            padding: 2rem;
             margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-            transition: box-shadow 0.2s;
-        }
-        section:hover {
-            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.08);
         }
         h2 {
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             color: var(--primary);
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
-        .skills-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .experience-card, .project-card {
-            background: #f8fafc;
-            border-left: 5px solid var(--primary);
-            padding: 1.5rem;
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+        .exp-card, .project-card {
+            background: #0f0f0f;
+            border-left: 4px solid var(--primary);
+            padding: 1.2rem 1.5rem;
             border-radius: 0.8rem;
-            margin-top: 1.2rem;
+            margin-top: 1rem;
             transition: all 0.2s;
         }
-        .project-card:hover {
-            border-left-color: var(--accent);
-            background: #f1f5f9;
-        }
-        .project-card h3 {
-            margin-bottom: 0.3rem;
-        }
+        .project-card:hover { border-left-color: #fbbf24; background: #161616; }
+        .project-card h3, .exp-card h3 { margin-bottom: 0.3rem; color: #f3f4f6; }
         .project-links {
             margin-top: 0.8rem;
             display: flex;
@@ -116,157 +93,135 @@
             flex-wrap: wrap;
         }
         .project-links a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            background: #e0e7ff;
-            padding: 0.3rem 0.8rem;
-            border-radius: 1rem;
+            color: #0a0a0a;
+            background: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
             font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
             transition: background 0.2s;
         }
-        .project-links a:hover {
-            background: #c7d2fe;
-        }
-        .contact-links {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
+        .project-links a:hover { background: #fbbf24; }
+        .contact-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
         .contact-links a {
             color: var(--primary);
             text-decoration: none;
             font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
         }
 
-        /* AI Assistant slide-out panel */
-        .ai-trigger {
+        /* Chat widget (bottom right) */
+        .chat-widget {
             position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 3rem;
-            padding: 0.9rem 1.8rem;
-            font-size: 1rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            cursor: pointer;
-            box-shadow: 0 10px 25px rgba(15,59,94,0.3);
-            z-index: 999;
-            transition: transform 0.2s, background 0.2s;
-        }
-        .ai-trigger:hover {
-            background: var(--primary-light);
-            transform: translateY(-2px);
-        }
-        .ai-panel {
-            position: fixed;
-            top: 0;
-            right: -420px;
-            width: 400px;
-            max-width: 90vw;
-            height: 100%;
-            background: white;
-            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            bottom: 1.5rem;
+            right: 1.5rem;
             z-index: 1000;
-            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
         }
-        .ai-panel.open {
-            right: 0;
-        }
-        .panel-header {
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
             background: var(--primary);
-            color: white;
-            padding: 1.2rem;
+            color: #0a0a0a;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(245,158,11,0.3);
+            transition: transform 0.2s;
+        }
+        .chat-toggle:hover { transform: scale(1.08); }
+        .chat-popup {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 360px;
+            height: 480px;
+            background: #1a1a1a;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            overflow: hidden;
+            animation: fadeIn 0.2s ease;
+        }
+        .chat-popup.open { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chat-header {
+            background: #0f0f0f;
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: 600;
+            color: var(--primary);
         }
-        .panel-header button {
+        .chat-header button {
             background: none;
             border: none;
-            color: white;
-            font-size: 1.5rem;
+            color: #9ca3af;
+            font-size: 1.3rem;
             cursor: pointer;
         }
-        .panel-messages {
+        .chat-messages {
             flex: 1;
+            padding: 1rem;
             overflow-y: auto;
-            padding: 1.2rem;
-            background: #f9fafb;
             display: flex;
             flex-direction: column;
             gap: 0.8rem;
+            background: #0a0a0a;
         }
         .msg {
             max-width: 85%;
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 1rem;
             border-radius: 1rem;
+            font-size: 0.9rem;
             line-height: 1.4;
-            font-size: 0.95rem;
             white-space: pre-wrap;
         }
         .msg.user {
             align-self: flex-end;
-            background: #dbeafe;
-            color: #1e3a8a;
+            background: #2d2d2d;
+            color: #e5e7eb;
         }
         .msg.bot {
             align-self: flex-start;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
+            background: #1f1f1f;
+            border: 1px solid #333;
+            color: #d1d5db;
         }
-        .panel-input-area {
+        .chat-input-area {
             display: flex;
-            border-top: 1px solid #e2e8f0;
-            padding: 0.8rem;
-            background: white;
+            border-top: 1px solid var(--border);
+            padding: 0.7rem;
+            background: #111;
         }
-        .panel-input-area input {
+        .chat-input-area input {
             flex: 1;
-            border: none;
+            background: #0a0a0a;
+            border: 1px solid #333;
             outline: none;
             padding: 0.7rem;
-            background: #f1f5f9;
             border-radius: 2rem;
-            font-size: 0.95rem;
+            color: #e5e7eb;
+            font-size: 0.9rem;
         }
-        .panel-input-area button {
+        .chat-input-area button {
             background: var(--primary);
-            color: white;
+            color: #0a0a0a;
             border: none;
             border-radius: 2rem;
             padding: 0.7rem 1.2rem;
             margin-left: 0.5rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-        }
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.2);
-            z-index: 999;
-            display: none;
-        }
-        .overlay.show {
-            display: block;
         }
 
         @media (max-width: 600px) {
             .hero h1 { font-size: 2rem; }
+            .chat-popup { width: 90vw; right: 0; }
         }
     </style>
 </head>
@@ -275,7 +230,7 @@
         <!-- Hero -->
         <div class="hero">
             <h1>Hariharan Chittibabu Amudha</h1>
-            <p class="tagline">M.Sc. Cyber Security · ML Engineer · Energy Systems Researcher</p>
+            <p class="tagline">M.Sc. Cyber Security · ML Engineer · AI & Energy Researcher</p>
             <div class="badge-container">
                 <span class="badge">🤖 AI & ML</span>
                 <span class="badge">🔒 Cyber Security</span>
@@ -284,79 +239,141 @@
             </div>
         </div>
 
-        <!-- About -->
+        <!-- Professional Summary -->
         <section>
-            <h2>👤 About Me</h2>
-            <p>Master's student in Cyber Security at BTU Cottbus, currently working as a Machine Learning Intern at Continental. My interests bridge AI, cybersecurity, and sustainable energy systems.</p>
-            <p style="margin-top:0.8rem;"><strong>Languages:</strong> English (C1), German (B1) &nbsp;|&nbsp; <strong>Location:</strong> Germany</p>
+            <h2>📋 Professional Summary</h2>
+            <p>Master’s student in Cyber Security with industrial experience in AI‑driven analytics, process optimization, and machine learning workflows at Continental. Skilled in Python, automation, reporting, and data analysis with strong interest in AI‑enabled operational processes, governance, and digital transformation. Experienced in collaborating across technical and operational teams to develop structured, scalable, and data‑driven solutions.</p>
+        </section>
+
+        <!-- Education -->
+        <section>
+            <h2>🎓 Education</h2>
+            <div class="exp-card">
+                <h3>M.Sc. Cyber Security</h3>
+                <p><strong>Brandenburgische Technische Universität, Cottbus, Germany</strong> | Oct 2024 – Present | GPA: 1.2</p>
+                <p>Relevant Coursework: Machine Learning, AI, LLM, Networks & Security, Cyber‑Physical Systems, Risk Assessment, Linux, Vulnerability Management, Penetration Testing, Reinforcement Learning, Control Systems, Security of PLCs.</p>
+            </div>
+            <div class="exp-card">
+                <h3>B.E. Electronics and Communication Engineering</h3>
+                <p><strong>Anna University, Chennai, India</strong> | 2019 – 2023 | GPA: 1.3</p>
+                <p>Relevant Coursework: Python, Digital Systems Design, Database Management, Embedded Programming, Data Analytics, Cloud Computing, AI & ML, Operating Systems.</p>
+            </div>
         </section>
 
         <!-- Skills -->
         <section>
-            <h2>🛠️ Core Skills</h2>
+            <h2>🛠️ Technical Skills</h2>
             <div class="skills-grid">
-                <span class="badge">Python</span><span class="badge">Machine Learning</span>
-                <span class="badge">Time‑Series Analytics</span><span class="badge">Pandas</span>
-                <span class="badge">NumPy</span><span class="badge">Feature Engineering</span>
-                <span class="badge">Cyber Security (OT/ICS)</span><span class="badge">Risk Assessment</span>
-                <span class="badge">MATLAB/Simulink</span><span class="badge">Power BI</span>
-                <span class="badge">SQL</span><span class="badge">Docker</span><span class="badge">Git</span>
+                <span class="badge">Python</span><span class="badge">C++</span>
+                <span class="badge">Machine Learning</span><span class="badge">Time‑Series Modeling</span>
+                <span class="badge">Feature Engineering</span><span class="badge">LLM Tooling</span>
+                <span class="badge">Prompt Engineering</span><span class="badge">AI Agents</span>
+                <span class="badge">ETL Pipelines</span><span class="badge">Power BI</span>
+                <span class="badge">SQL</span><span class="badge">Jira/Confluence</span>
+                <span class="badge">Azure</span><span class="badge">AWS</span>
+                <span class="badge">CI/CD</span><span class="badge">Git</span>
+                <span class="badge">Docker</span><span class="badge">Linux</span>
+                <span class="badge">OT Security</span><span class="badge">PLC Security</span>
             </div>
         </section>
 
-        <!-- Experience -->
+        <!-- Work Experience -->
         <section>
-            <h2>💼 Experience</h2>
-            <div class="experience-card">
-                <h3>Machine Learning Intern – Continental GmbH</h3>
-                <p>Industrial analytics, ML workflows, feature engineering, process optimization.</p>
+            <h2>💼 Work Experience</h2>
+            <div class="exp-card">
+                <h3>Machine Learning Intern – Continental GmbH, Hannover</h3>
+                <p><em>Mar 2026 – Present</em></p>
+                <ul style="margin-top:0.5rem; padding-left:1.2rem; color:#d1d5db;">
+                    <li>Developed AI-driven analytics and automation workflows for industrial manufacturing systems using Python and real-world operational datasets.</li>
+                    <li>Supported process optimization initiatives through structured data analysis, reporting, and workflow automation.</li>
+                    <li>Collaborated with engineering and operational stakeholders to improve analytical processes and validate AI-assisted solutions.</li>
+                    <li>Built preprocessing and feature engineering pipelines for time-series production data and operational monitoring.</li>
+                </ul>
             </div>
-            <div class="experience-card">
-                <h3>Research Assistant – BTU Cottbus</h3>
-                <p>Anomaly detection, ML experimentation, Linux-based research environments.</p>
+            <div class="exp-card">
+                <h3>Research Assistant – Chair of IT Security, BTU Cottbus</h3>
+                <p><em>Jun 2025 – Mar 2026</em></p>
+                <ul style="margin-top:0.5rem; padding-left:1.2rem; color:#d1d5db;">
+                    <li>Developed Python-based ML and analytics workflows for anomaly detection and structured data analysis.</li>
+                    <li>Built reproducible experimentation and preprocessing pipelines in Linux environments.</li>
+                    <li>Experimented with AI-assisted workflows and automation approaches for analytical tasks and reporting.</li>
+                </ul>
             </div>
-            <div class="experience-card">
-                <h3>Software Engineer – Visteon</h3>
-                <p>Automotive software validation, ECU testing, diagnostics, Python automation.</p>
+            <div class="exp-card">
+                <h3>Software Engineer – Infotainment Development, Visteon, Chennai</h3>
+                <p><em>Jul 2023 – Sep 2024</em></p>
+                <ul style="margin-top:0.5rem; padding-left:1.2rem; color:#d1d5db;">
+                    <li>Supported automotive software validation and ECU-related workflows in collaborative engineering environments.</li>
+                    <li>Worked on diagnostics, testing, and structured documentation processes for infotainment systems.</li>
+                    <li>Built Python-based automation workflows to improve repeatability and efficiency of testing activities.</li>
+                </ul>
+            </div>
+            <div class="exp-card">
+                <h3>Software Developer Intern – Visteon, Chennai</h3>
+                <p><em>Jan 2023 – Jun 2023</em></p>
+                <ul style="margin-top:0.5rem; padding-left:1.2rem; color:#d1d5db;">
+                    <li>Executed embedded software tests and analyzed diagnostic data to identify abnormal system behavior.</li>
+                    <li>Supported unit testing, static analysis, and validation, contributing to improved system robustness.</li>
+                </ul>
             </div>
         </section>
 
-        <!-- Projects (with GitHub links) -->
+        <!-- Projects -->
         <section>
             <h2>🚀 Projects</h2>
-
             <div class="project-card">
                 <h3>Smart Energy Systems & EV Charging Optimization</h3>
-                <p>Dynamic pricing, battery modeling, scheduling algorithms, forecasting — using Python, Simulink, and ML.</p>
+                <p>Python-based optimization workflows for EV charging using time-series demand analysis, forecasting, and dynamic scheduling strategies. Built structured analytics pipelines for process optimization and energy-aware decision-making.</p>
                 <div class="project-links">
-                    <!-- REPLACE the href below with your real GitHub repo link -->
-                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                    <!-- REPLACE # with actual GitHub repo link -->
+                    <a href="#" target="_blank">🔗 GitHub Repo</a>
                 </div>
             </div>
-
             <div class="project-card">
-                <h3>ICS Time-Series Anomaly Detection</h3>
-                <p>ML models for detecting cyber‑physical anomalies in industrial control systems.</p>
+                <h3>Machine Learning Analytics for Industrial Systems</h3>
+                <p>Evaluated multiple ML models on industrial control system datasets to analyze anomaly patterns. Applied explainability and feature analysis methods to improve transparency of ML-driven analytics.</p>
                 <div class="project-links">
-                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                    <a href="#" target="_blank">🔗 GitHub Repo</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <h3>AI Agent Workflow System</h3>
-                <p>Modular AI agent framework for automated research tasks.</p>
+                <p>Python-based workflow automation integrating APIs and structured task orchestration. Modular automation pipelines for information retrieval and multi-step processing.</p>
                 <div class="project-links">
-                    <a href="#" target="_blank">🔗 View on GitHub</a>
+                    <a href="#" target="_blank">🔗 GitHub Repo</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <h3>Anomaly Detection on Time‑Series Data for ICS</h3>
+                <p>Pipelines for preprocessing and analyzing sensor datasets in industrial environments. Feature engineering and model evaluation for reliable anomaly detection.</p>
+                <div class="project-links">
+                    <a href="#" target="_blank">🔗 GitHub Repo</a>
                 </div>
             </div>
         </section>
 
-        <!-- Publication -->
+        <!-- Certifications -->
         <section>
-            <h2>📄 Publication</h2>
-            <div class="experience-card">
-                <h3>🏆 Best Paper Award</h3>
-                <p><em>"Color Correction Techniques in Degraded Underwater Images using GAN"</em></p>
+            <h2>📜 Certifications</h2>
+            <div class="skills-grid">
+                <span class="badge">CompTIA Security+</span>
+                <span class="badge">AWS</span>
+                <span class="badge">Linux</span>
+                <span class="badge">Machine Learning</span>
+                <span class="badge">Pandas</span>
+            </div>
+        </section>
+
+        <!-- Achievements & Publications -->
+        <section>
+            <h2>🏆 Achievements & Publications</h2>
+            <div class="exp-card">
+                <h3>Best Paper Award – Conference on Communication Sustainable Technology 2024</h3>
+                <p><em>"Color Correction Techniques in Degraded Underwater Images using GAN"</em> – Authored and published this award‑winning paper, demonstrating expertise in data analysis, complex problem‑solving, and professional documentation.</p>
+            </div>
+            <div class="exp-card">
+                <h3>Infotainment ECU Testing (Final Year Project)</h3>
+                <p>Performed testing and validation of infotainment ECU components, including diagnostics, power management, and network communication. Analyzed ECU behavior using diagnostic tools and communication protocols to ensure system reliability.</p>
             </div>
         </section>
 
@@ -365,98 +382,89 @@
             <h2>📞 Contact</h2>
             <div class="contact-links">
                 <a href="mailto:hariharanshiva2801@gmail.com">📧 Email</a>
-                <a href="#">🔗 LinkedIn</a>
-                <a href="#">🐙 GitHub</a>
+                <!-- Replace # with your LinkedIn URL -->
+                <a href="#" target="_blank">🔗 LinkedIn</a>
+                <a href="https://github.com/GitHariharan-Cyber" target="_blank">🐙 GitHub</a>
             </div>
         </section>
     </div>
 
-    <!-- AI Assistant trigger button -->
-    <button class="ai-trigger" id="aiTrigger">
-        🤖 Learn more about Hariharan
-    </button>
-
-    <!-- Slide-out chat panel -->
-    <div class="ai-panel" id="aiPanel">
-        <div class="panel-header">
-            <span>🤖 Ask about Hariharan</span>
-            <button id="closePanel">&times;</button>
-        </div>
-        <div class="panel-messages" id="panelMessages">
-            <div class="msg bot">Hi! I'm Hariharan's AI assistant. Ask me anything about his skills, experience, projects, or education.</div>
-        </div>
-        <div class="panel-input-area">
-            <input type="text" id="panelInput" placeholder="Type your question..." autocomplete="off" />
-            <button id="panelSend">Send</button>
+    <!-- Bottom Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chatToggle">💬</button>
+        <div class="chat-popup" id="chatPopup">
+            <div class="chat-header">
+                <span>🤖 Ask about Hariharan</span>
+                <button id="chatClose">&times;</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Hi! I'm Hariharan's AI assistant. Ask me anything about his background, skills, projects, or experience.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Type your question..." autocomplete="off" />
+                <button id="sendBtn">Send</button>
+            </div>
         </div>
     </div>
-    <div class="overlay" id="overlay"></div>
 
     <script>
-        // ================== CONFIGURATION ==================
-        const GROQ_API_KEY = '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';   // <-- paste your NEW key here
+        const GROQ_API_KEY = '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';  // ← insert your NEW key
         const MODEL_NAME = 'llama-3.1-8b-instant';
 
         const systemPrompt = `
-You are an AI assistant for Hariharan Chittibabu Amudha's portfolio. 
-You answer questions using only the facts below. If asked something outside this, say you don't have that info.
+You are an AI assistant for Hariharan Chittibabu Amudha's portfolio. Answer questions using ONLY the facts below. If asked something not covered, politely say you don't have that information and suggest contacting him directly.
 
---- PERSONAL ---
-- Name: Hariharan Chittibabu Amudha
-- Degree: M.Sc. Cyber Security, BTU Cottbus
-- Current role: Machine Learning Intern, Continental GmbH
-- Past roles: Research Assistant at BTU Cottbus; Software Engineer at Visteon
-- Languages: English (C1), German (B1)
-- Location: Germany
+--- PROFESSIONAL SUMMARY ---
+Master's student in Cyber Security (BTU Cottbus) with ML internship at Continental. Skilled in Python, AI-driven analytics, automation, and process optimization.
 
---- INTERESTS ---
-AI, Cyber Security, Smart Energy, Industrial Automation, Data Analytics, OT Security
+--- EDUCATION ---
+- M.Sc. Cyber Security, BTU Cottbus, Oct 2024 – Present, GPA 1.2. Coursework: ML, AI, LLM, Networks, Cyber-Physical Systems, Risk Assessment, Linux, Penetration Testing, Control Systems, PLC Security.
+- B.E. Electronics & Communication, Anna University, 2019-2023, GPA 1.3. Coursework: Python, Embedded, DBMS, Data Analytics, Cloud, AI/ML.
 
---- SKILLS ---
-- Programming: Python (expert), C++, Embedded C
-- Data Science: Pandas, NumPy, Machine Learning, Feature Engineering, Time-Series Analytics
-- Cyber: Risk Assessment, Vulnerability Management, OT Security, PLC Security
-- Tools: MATLAB, Simulink, Power BI, SQL, Docker, Git
+--- TECHNICAL SKILLS ---
+Programming: Python, C++
+ML/Data: Time-series, Feature engineering, Pandas, NumPy
+AI & Automation: LLM tooling, AI agents, prompt engineering, workflow automation
+Data Engineering: ETL, data validation, pipelines
+Systems: Linux, Process optimization, Data visualization
+Tools: Power BI, SQL, Jira, Confluence, Azure, AWS, CI/CD, Git, Docker
 
---- EXPERIENCE ---
-1. ML Intern - Continental: Industrial analytics, ML workflows, feature engineering, process optimization.
-2. Research Assistant - BTU Cottbus: Anomaly detection, ML experimentation, Linux environments.
-3. Software Engineer - Visteon: Automotive software validation, ECU testing, diagnostics, Python automation.
+--- WORK EXPERIENCE ---
+1. ML Intern – Continental (Mar 2026–Present): AI analytics for manufacturing, process optimization, time-series pipelines, reporting.
+2. Research Assistant – BTU IT Security (Jun 2025–Mar 2026): Anomaly detection, ML workflows, Linux-based reproducibility, AI-assisted automation.
+3. Software Engineer – Visteon (Jul 2023–Sep 2024): Automotive software validation, ECU testing, diagnostics, Python test automation.
+4. Software Developer Intern – Visteon (Jan 2023–Jun 2023): Embedded software testing, diagnostic analysis, unit/static testing.
 
 --- PROJECTS ---
-1. Smart Energy Systems & EV Charging Optimization: Dynamic pricing, battery modeling, forecasting. Python, Simulink, ML.
-2. ICS Time-Series Anomaly Detection: ML models for cyber-physical anomaly detection.
-3. AI Agent Workflow System: Modular AI agent for research automation.
+1. Smart Energy Systems & EV Charging Optimization: Python optimization, demand forecasting, dynamic scheduling, analytics pipelines.
+2. ML Analytics for Industrial Systems: Model evaluation on ICS data, explainability, anomaly pattern analysis.
+3. AI Agent Workflow System: API integration, modular task orchestration, information retrieval pipelines.
+4. Anomaly Detection on Time-Series Data for ICS: Sensor data preprocessing, feature engineering, model evaluation.
 
---- PUBLICATIONS ---
-- "Color Correction Techniques in Degraded Underwater Images using GAN" – Best Paper Award.
+--- CERTIFICATIONS ---
+CompTIA Security+, AWS, Linux, Machine Learning, Pandas.
+
+--- PUBLICATIONS & ACHIEVEMENTS ---
+- Best Paper Award: "Color Correction Techniques in Degraded Underwater Images using GAN" (Conference on Communication Sustainable Technology 2024).
+- Final Year Project: Infotainment ECU Testing (diagnostics, power management, network communication validation).
 
 --- CONTACT ---
-- Email: hariharanshiva2801@gmail.com
-- LinkedIn / GitHub available on the portfolio.
+Email: hariharanshiva2801@gmail.com
+LinkedIn: (link on portfolio)
+GitHub: https://github.com/GitHariharan-Cyber
 
-Keep responses short, friendly, and professional. Stay within the provided facts.
+Keep responses concise, friendly, and strictly based on the above.
 `;
 
-        // UI elements
-        const trigger = document.getElementById('aiTrigger');
-        const panel = document.getElementById('aiPanel');
-        const closeBtn = document.getElementById('closePanel');
-        const overlay = document.getElementById('overlay');
-        const messagesDiv = document.getElementById('panelMessages');
-        const input = document.getElementById('panelInput');
-        const sendBtn = document.getElementById('panelSend');
+        const toggle = document.getElementById('chatToggle');
+        const popup = document.getElementById('chatPopup');
+        const closeBtn = document.getElementById('chatClose');
+        const messagesDiv = document.getElementById('chatMessages');
+        const input = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
 
-        trigger.addEventListener('click', () => {
-            panel.classList.add('open');
-            overlay.classList.add('show');
-        });
-        closeBtn.addEventListener('click', closePanel);
-        overlay.addEventListener('click', closePanel);
-        function closePanel() {
-            panel.classList.remove('open');
-            overlay.classList.remove('show');
-        }
+        toggle.addEventListener('click', () => popup.classList.toggle('open'));
+        closeBtn.addEventListener('click', () => popup.classList.remove('open'));
 
         function addMessage(text, sender) {
             const div = document.createElement('div');
@@ -509,7 +517,7 @@ Keep responses short, friendly, and professional. Stay within the provided facts
                 addMessage(reply, 'bot');
             } catch (error) {
                 typingDiv.remove();
-                addMessage('⚠️ Sorry, something went wrong. Please try again.', 'bot');
+                addMessage('⚠️ Something went wrong. Please try again.', 'bot');
                 console.error(error);
             }
         }
